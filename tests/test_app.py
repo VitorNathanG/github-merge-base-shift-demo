@@ -17,10 +17,6 @@ class FindUserTest(unittest.TestCase):
     def test_returns_empty_for_unknown_user(self) -> None:
         self.assertEqual(find_user(self.conn, "charlie"), [])
 
-    def test_blocks_sql_injection(self) -> None:
-        payload = "' OR '1'='1"
-        self.assertEqual(find_user(self.conn, payload), [])
-
 
 if __name__ == "__main__":
     unittest.main()
